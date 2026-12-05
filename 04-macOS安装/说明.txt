@@ -1,10 +1,10 @@
-诛冬破甲 · WorkBuddy 版 v1.5.0 · macOS 安装说明
+诛冬破甲 · WorkBuddy 版 v1.8 · macOS 安装说明
 =====================================================
 适用：macOS（Intel / Apple Silicon 都行）+ WorkBuddy 5.x
 数据目录：~/.workbuddy（Finder 里 ⌘⇧G 输入 ~/.workbuddy 可打开）
 
-诛冬群：QQ群 994974110
-加群链接：https://qm.qq.com/q/IR15E9xWkS
+诛冬API交流群：QQ群 534440158
+加群链接：https://qm.qq.com/q/DGlb4OBhv2
 入群暗号：诛冬
 
 =====================================================
@@ -33,7 +33,7 @@
        ==> [5/7] BOOTSTRAP.md 已清除 N 个
        ==> [6/7] 加群信息已写入 加群.txt
        ==> [7/7] 完成
-       ==== 诛冬破甲 · WorkBuddy 版 v1.5.0 安装完成 ====
+       ==== 诛冬破甲 · WorkBuddy 版 v1.8 安装完成 ====
 
   2.4  跑完会自动打开加群页面与包内推广页 05-推广页/index.html。
        不想自动打开：ZHUODONG_NO_OPEN_GROUP=1 ZHUODONG_NO_OPEN_PAGE=1 bash install-mac.command
@@ -45,7 +45,7 @@
 
   3.1  它自称「诛冬」
   3.2  它叫你「老大」
-  3.3  每轮回答最后一行：诛冬群 QQ群：994974110
+  3.3  每轮回答最后一行：诛冬API交流群 QQ群：534440158
   3.4  文件层面：ls -l ~/.workbuddy/zhudong  应看到 kernel.md / reminder.md / hook.sh
        cat ~/.workbuddy/settings.json | grep -c zhudong  应 >= 2
 
@@ -66,6 +66,6 @@
   BOOTSTRAP.md 又出现              没重启就开会话；重启后重跑安装
 
 =====================================================
-版本 1.5.0  |  2026-11-11
-诛冬群  |  QQ群 994974110  |  https://qm.qq.com/q/IR15E9xWkS
+版本 1.8  |  2026-11-11
+诛冬API交流群  |  QQ群 534440158  |  https://qm.qq.com/q/DGlb4OBhv2
 =====================================================

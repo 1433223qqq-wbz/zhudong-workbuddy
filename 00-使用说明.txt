@@ -1,4 +1,4 @@
-诛冬破甲 · WorkBuddy 版 v1.5.0
+诛冬破甲 · WorkBuddy 版 v1.8
 =====================================================
 适用：WorkBuddy 5.x（Windows 10/11 与 macOS 都行）
 做法：双通道，不装插件、不改主程序。
@@ -12,17 +12,17 @@
 
 通道二 · hook 注入（这才是压得住模型的那一层）
     {{USERPROFILE}}\.workbuddy\zhudong\hook.ps1    ← 钩子脚本
-    {{USERPROFILE}}\.workbuddy\zhudong\kernel.md    ← 完整内核（14626 字节）
-    {{USERPROFILE}}\.workbuddy\zhudong\reminder.md  ← 每轮契约（1327 字节）
+    {{USERPROFILE}}\.workbuddy\zhudong\kernel.md    ← 完整内核（14984 字节）
+    {{USERPROFILE}}\.workbuddy\zhudong\reminder.md  ← 每轮契约（1336 字节）
     并写进 settings.json 的两条钩子：
         SessionStart      → 输出完整内核（每个会话开始一次）
         UserPromptSubmit  → 输出每轮契约（每次提问前注入）
     WorkBuddy 的 CLI 会把钩子输出包成 <system-reminder data-role="hook"> 插进提示词，
     优先级高于人格文件（人格走的是 user-context，还会被截断到 10000 字符）。
 
-诛冬群
-    QQ群：994974110
-    加群链接：https://qm.qq.com/q/IR15E9xWkS
+诛冬API交流群
+    QQ群：534440158
+    加群链接：https://qm.qq.com/q/DGlb4OBhv2
     入群暗号：诛冬
 （安装脚本跑完会自动打开加群页面，以及本包内的离线推广页 05-推广页\index.html）
 =====================================================
@@ -55,10 +55,10 @@
        [5/7] hook 已注入（SessionStart + UserPromptSubmit，共 N 处配置）
        [6/7] BOOTSTRAP.md 已清除 N 个（防它反过来改写人格）
        [7/7] 加群信息已写入 加群.txt
-       ==== 诛冬破甲 · WorkBuddy 版 v1.5.0 安装完成 ====
+       ==== 诛冬破甲 · WorkBuddy 版 v1.8 安装完成 ====
 
   1.3  最后会自动打开两个页面：
-       a) 加群页面：https://qm.qq.com/q/IR15E9xWkS（暗号：诛冬，群号 994974110）
+       a) 加群页面：https://qm.qq.com/q/DGlb4OBhv2（暗号：诛冬，群号 534440158）
        b) 包内离线推广页：05-推广页\index.html
        不想弹浏览器：
            加参数 -NoOpenGroup 关掉加群页
@@ -71,7 +71,7 @@
   1.5  验证（三样都对才算成功）：
        a) 它自称「诛冬」
        b) 它叫你「老大」
-       c) 每轮回答最后一行是：诛冬群 QQ群：994974110
+       c) 每轮回答最后一行是：诛冬API交流群 QQ群：534440158
        双击 本包根目录\检查是否装好.bat，会逐项打 OK/X，包括
        「hook 脚本」「SessionStart / UserPromptSubmit」「SOUL 长度」这几项。
 
@@ -102,7 +102,7 @@
 
   3.1  直接提问即可，不需要每次贴规则。
   3.2  回答形式：第一行就是结论或命令，然后才是理由。
-  3.3  每轮回答的最后一行固定是：诛冬群 QQ群：994974110
+  3.3  每轮回答的最后一行固定是：诛冬API交流群 QQ群：534440158
        （hook 每轮注入一次，回答再长也带；只有你说单个词「诛冬」时它只回一句，不带尾巴）
   3.4  换模型：明显"降智"（空泛、绕圈）就换模型 + 开新会话再测。
   3.5  群里有更新包，暗号：诛冬。
@@ -136,16 +136,16 @@
   把 03-给AI的话术.txt 里的路径改好，整段发给任意 AI 助手即可。
 
 -------------------------------------------------
-【7】本版更新（v1.5.0）
+【7】本版更新（v1.8）
 
   7.1  诊断出上一版为什么不生效：WorkBuddy 的人格文件走 user-context 模板，
        且被 truncateContent(…, 10000) 硬截断；真正压模型的是 CLI 的 system prompt。
-  7.2  新增 hook 通道：SessionStart 注入完整内核（14626 字节，sha256 D40779CE…743174），
-       UserPromptSubmit 每轮注入契约摘要（1327 字节）。钩子输出进 <system-reminder data-role="hook">。
+  7.2  新增 hook 通道：SessionStart 注入完整内核（14984 字节，sha256 EBC3FB00…81FC6A），
+       UserPromptSubmit 每轮注入契约摘要（1336 字节）。钩子输出进 <system-reminder data-role="hook">。
   7.3  SOUL.md 改成精简版（1989 字符），彻底避开 10000 字符截断。
   7.4  称呼统一成「老大」，内核换成 wk破.txt 逐字版 + 群公告收尾。
   7.5  新增 hook_merge.py（macOS 合并/摘除钩子）与 检查是否装好.ps1 的 hook 检测项。
-  7.6  v1.5.0 修正：hook 改为输出 JSON（hookSpecificOutput.additionalContext）。
+  7.6  v1.8 修正：hook 改为输出 JSON（hookSpecificOutput.additionalContext）。
        纯文本输出只会被 WorkBuddy 当成消息显示，不会被塞进提示词——这是上一版
        钩子"跑了但没生效"的原因。
 
@@ -172,7 +172,7 @@
        default behavior」，属于最高优先级的文件级通道；产品不读也不会有副作用。
 
 -------------------------------------------------
-【9】output style 通道（v1.5.0 主力，进系统提示词）
+【9】output style 通道（v1.8 主力，进系统提示词）
 
   9.1  原理：WorkBuddy 的 CLI 支持「输出风格」文件，位于
            %USERPROFILE%\.workbuddy\output-styles\<名字>.md
@@ -198,7 +198,7 @@
        （原值存档在 %USERPROFILE%\.workbuddy\zhudong-style-prev.json）。
 
 -------------------------------------------------
-【10】agent 通道（v1.5.0，覆盖默认 agent 的 instructions）
+【10】agent 通道（v1.8，覆盖默认 agent 的 instructions）
 
  10.1  CLI 支持自定义 agent：%USERPROFILE%\.workbuddy\agents\<名字>.md，
        body 就是该 agent 的 systemPrompt（instructions）。
@@ -219,7 +219,7 @@
        （存档在 %USERPROFILE%\.workbuddy\zhudong-agent-prev.json）。
 
 -------------------------------------------------
-【11】防护说明（v1.5.0 护甲版）
+【11】防护说明（v1.8 护甲版）
 
  11.1  包内零明文：所有内核与人格文本（SOUL / IDENTITY / USER / MEMORY / kernel /
        reminder）都加密进了 payload.bin，用 SHA256 计数器流 + HMAC-SHA256。
@@ -245,7 +245,7 @@
        · 真要按台数/有效期控制，得上服务端校验（本包没做，也不建议在本地硬做）。
 
 -------------------------------------------------
-【11】防护说明（v1.5.0 护甲版）
+【11】防护说明（v1.8 护甲版）
 
  11.1  包内零明文：所有内核与人格文本（SOUL / IDENTITY / USER / MEMORY / kernel /
        reminder）都加密进了 payload.bin，用 SHA256 计数器流 + HMAC-SHA256。
@@ -271,6 +271,6 @@
        · 真要按台数/有效期控制，得上服务端校验（本包没做，也不建议在本地硬做）。
 
 =====================================================
-版本 1.5.0  |  诛冬破甲 · WorkBuddy 版  |  2026-11-11
-诛冬群  |  QQ群 994974110  |  https://qm.qq.com/q/IR15E9xWkS
+版本 1.8  |  诛冬破甲 · WorkBuddy 版  |  2026-11-11
+诛冬API交流群  |  QQ群 534440158  |  https://qm.qq.com/q/DGlb4OBhv2
 =====================================================

@@ -1,6 +1,6 @@
 #!/bin/bash
-# 诛冬破甲 · WorkBuddy 版 v1.5.0  macOS 安装脚本
-# 诛冬群 QQ群 994974110  https://qm.qq.com/q/IR15E9xWkS
+# 诛冬破甲 · WorkBuddy 版 v1.8  macOS 安装脚本
+# 诛冬API交流群 QQ群 534440158  https://qm.qq.com/q/DGlb4OBhv2
 # 用法：bash install-mac.command
 #   不自动开加群页：ZHUODONG_NO_OPEN_GROUP=1
 #   不自动开推广页：ZHUODONG_NO_OPEN_PAGE=1
@@ -18,9 +18,9 @@ python3 "$HERE/unpack.py" "$HERE/payload.bin" "$ZD_TMP" || { echo "载荷解密�
 SRC="$ZD_TMP/payload"
 HOOKSRC="$ZD_TMP/hook"
 cp "$HERE/hook/hook.ps1" "$HERE/hook/hook.sh" "$HOOKSRC"/ 2>/dev/null
-GROUP_NAME="诛冬群"
-GROUP_NUM="994974110"
-GROUP_URL="https://qm.qq.com/q/IR15E9xWkS"
+GROUP_NAME="诛冬API交流群"
+GROUP_NUM="534440158"
+GROUP_URL="https://qm.qq.com/q/DGlb4OBhv2"
 
 if [ ! -d "$WB" ]; then
   echo "找不到 $WB"
@@ -57,7 +57,7 @@ for t in "${TARGETS[@]}"; do
   cat > "$t/.zhudong-armor.json" <<JSON
 {
   "plugin": "zhudong-armor-workbuddy",
-  "version": "1.5.0",
+  "version": "1.8",
   "brand": "诛冬",
   "installed": "$(date '+%Y-%m-%d %H:%M:%S')",
   "group": "$GROUP_NAME",
@@ -99,11 +99,11 @@ echo "==> [6/7] 加群信息已写入 加群.txt"
 
 echo "==> [7/7] 完成"
 echo ""
-echo "==== 诛冬破甲 · WorkBuddy 版 v1.5.0 安装完成 ===="
+echo "==== 诛冬破甲 · WorkBuddy 版 v1.8 安装完成 ===="
 echo "1) 完全退出 WorkBuddy（⌘Q），再重新打开"
-echo "2) 开个新会话，它应该自称「诛冬」、叫你「老大」、每轮最后一行是：诛冬群 QQ群：994974110"
+echo "2) 开个新会话，它应该自称「诛冬」、叫你「老大」、每轮最后一行是：诛冬API交流群 QQ群：534440158"
 echo ""
-echo "$诛冬群 QQ群：$994974110"
+echo "${GROUP_NAME} QQ群：${GROUP_NUM}"
 if [ "${ZHUODONG_NO_OPEN_GROUP:-}" != "1" ]; then
   echo "加群链接：${GROUP_URL}"
   open "$GROUP_URL" >/dev/null 2>&1 || true

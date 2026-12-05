@@ -1,5 +1,5 @@
 #!/bin/bash
-# 诛冬破甲 · WorkBuddy 版 v1.5.0  macOS 卸载脚本
+# 诛冬破甲 · WorkBuddy 版 v1.8  macOS 卸载脚本
 set -u
 WB="${WB_HOME:-$HOME/.workbuddy}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -16,7 +16,7 @@ for t in "${TARGETS[@]}"; do
     BAK="$(ls -t "$t/$f".bak-* 2>/dev/null | head -n 1)"
     if [ -n "$BAK" ]; then cp "$BAK" "$t/$f"; RESTORED=$((RESTORED+1));
     elif [ -f "$t/$f" ]; then
-      if grep -q 'ZHUODONG-ARMOR-WORKBUDDY\|诛冬破甲\|诛冬群\|994974110' "$t/$f" 2>/dev/null; then rm -f "$t/$f"; REMOVED=$((REMOVED+1)); fi
+      if grep -q 'ZHUODONG-ARMOR-WORKBUDDY\|诛冬破甲\|诛冬API交流群\|534440158\|1136733074\|994974110' "$t/$f" 2>/dev/null; then rm -f "$t/$f"; REMOVED=$((REMOVED+1)); fi
     fi
   done
   rm -f "$t/.zhudong-armor.json"

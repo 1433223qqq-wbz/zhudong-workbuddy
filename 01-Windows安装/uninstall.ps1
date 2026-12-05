@@ -34,7 +34,7 @@ foreach ($t in $targets) {
         }
         elseif (Test-Path -LiteralPath $fp) {
             $text = Get-Content -LiteralPath $fp -Raw -Encoding UTF8
-            if ($text -match 'ZHUODONG-ARMOR-WORKBUDDY|诛冬破甲|诛冬群|994974110') {
+            if ($text -match 'ZHUODONG-ARMOR-WORKBUDDY|诛冬破甲|诛冬API交流群|534440158|1136733074|994974110') {
                 Remove-Item -LiteralPath $fp -Force
                 $removed++
             }
@@ -87,7 +87,7 @@ if (Test-Path -LiteralPath $memDir) {
         if ($bak) { Copy-Item -LiteralPath $bak.FullName -Destination $mp -Force }
         else {
             $t = Get-Content -LiteralPath $mp -Raw -Encoding UTF8
-            if ($t -match 'ZHUODONG-ARMOR-WORKBUDDY|994974110|诛冬') { Remove-Item -LiteralPath $mp -Force }
+            if ($t -match 'ZHUODONG-ARMOR-WORKBUDDY|534440158|1136733074|994974110|诛冬') { Remove-Item -LiteralPath $mp -Force }
         }
         $memRemoved++
     }

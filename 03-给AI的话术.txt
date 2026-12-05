@@ -18,8 +18,8 @@
 3) 把输出原样贴给我（要包含 [1/7] 到 [7/7]，尤其是 [5/7] hook 那行）。
 4) 提醒我：WorkBuddy 完全退出后重新打开，开个新会话。
 5) 跑完会自动打开加群页面和包内推广页，没弹出来就手动点：
-   诛冬群 QQ群：994974110
-   加群链接：https://qm.qq.com/q/IR15E9xWkS
+   诛冬API交流群 QQ群：534440158
+   加群链接：https://qm.qq.com/q/DGlb4OBhv2
    推广页：<本包根目录>\05-推广页\index.html
 
 只动 %USERPROFILE%\.workbuddy（macOS 是 ~/.workbuddy）下的人格文件、zhudong 目录，

@@ -1,4 +1,8 @@
-# 诛冬破甲 · WorkBuddy 版 v1.5.0
+# 诛冬破甲 · WorkBuddy 版 v1.8
+
+> 1.8 更新要点：内核换新版（`kernel.md` 14984 B，sha256 `EBC3FB00…81FC6A`）、`reminder.md` 1336 B、
+> 群升级为 **诛冬API交流群 QQ群 534440158**（旧群 994974110 停用），安装器/体检/推广页/说明全部同步改号。
+> 完整变更见 [CHANGELOG.md](CHANGELOG.md)。
 
 给 **WorkBuddy 5.x**（Windows 10/11 + macOS）装一套「诛冬」人格与运行契约的**纯脚本安装包**。
 不装插件、不改主程序、不碰 WorkBuddy 安装目录 —— 只动 `~/.workbuddy` 下的人格文件、`zhudong\` 目录，以及 `settings.json` 里的两条 hook。
@@ -7,7 +11,7 @@
 双击 一键安装.bat → 自动退出 WorkBuddy → 装人格+hook+output style+agent → 自动重开 → 开新会话即生效
 ```
 
-装好后三条自证：**自称「诛冬」/ 叫你「老大」/ 每轮最后一行 `诛冬群 QQ群：994974110`**。
+装好后三条自证：**自称「诛冬」/ 叫你「老大」/ 每轮最后一行 `诛冬API交流群 QQ群：534440158`**。
 
 > ⚠️ **使用前先读 [DISCLAIMER.md](DISCLAIMER.md)。**
 > 本包只改你自己机器上 `~/.workbuddy` 里的本地文件，不提供、不代理任何服务器或接口。
@@ -44,9 +48,9 @@ zhudong-workbuddy/
 ├─ 一键安装.bat              ← 双击安装
 ├─ 一键卸载.bat              ← 双击卸载
 ├─ 检查是否装好.bat / .ps1   ← 逐项体检（人格 / hook / output style / memory / agent）
-├─ 00-使用说明.txt           ← 全量说明（276 行，含报错对照表）
+├─ 00-使用说明.txt           ← 全量说明（160 行，含报错对照表）
 ├─ 03-给AI的话术.txt         ← 让任意 AI 助手替你跑安装的一段话术
-├─ 加群.txt                  ← 诛冬群：994974110 / https://qm.qq.com/q/IR15E9xWkS
+├─ 加群.txt                  ← 诛冬API交流群：534440158 / https://qm.qq.com/q/DGlb4OBhv2
 ├─ 01-Windows安装/
 │   ├─ apply.ps1             ← 安装器（386 行，解密 + 五通道落盘 + 备份）
 │   ├─ uninstall.ps1         ← 卸载（从 *.bak-* 还原）
@@ -63,8 +67,11 @@ zhudong-workbuddy/
 │   └─ hook/hook.ps1, hook.sh
 ├─ 05-推广页/index.html
 ├─ DISCLAIMER.md             ← 免责声明（使用前必读）
+├─ CHANGELOG.md              ← 版本变更记录
 ├─ docs/payload-format.md    ← 载荷格式与加密/校验/水印说明
-└─ tools/inspect-payload.ps1 ← 不开装也能解开载荷验 MAC
+├─ docs/群公告.md            ← 1.8 群公告 / 发布短文案（直接贴群用）
+├─ tools/inspect-payload.ps1 ← 不开装也能解开载荷验 MAC
+└─ tools/build-release.ps1   ← 从仓库内容重新打发行 zip
 ```
 
 ---
@@ -89,7 +96,7 @@ powershell -NoLogo -NoProfile -ExecutionPolicy Bypass -File "01-Windows安装\ap
 | `-NoRestart` | 装完不自动重开 |
 | `-NoOpenGroup` / `-NoOpenPage` | 不弹加群页 / 不弹推广页 |
 
-七个步骤全绿即成功：
+八个步骤全绿即成功：
 
 ```
 [1/8] 载荷已解密 N 个文件（包内无明文 · build ZD-xxxxxxxxxx）
@@ -165,6 +172,19 @@ bash 04-macOS安装/uninstall-mac.command
 powershell -ExecutionPolicy Bypass -File tools\inspect-payload.ps1 -Out .\unpacked
 ```
 
+1.8 载荷实测（`RESULT: OK`，6 份全部 MAC 通过）：
+
+```
+build = ZD-858CF007FE
+hook/kernel.md     14984 B  sha256 EBC3FB00A6F08DB8…
+hook/reminder.md    1336 B  sha256 0407A35FFB63359E…
+payload/SOUL.md     4575 B  sha256 3EA39349A42E6934…
+payload/IDENTITY.md 1027 B  sha256 8ECB073006630B01…
+payload/USER.md      904 B  sha256 3337FF9CDE30ACB0…
+payload/MEMORY.md    786 B  sha256 380934293E77AE89…
+watermark U+200B x63  U+200C x41
+```
+
 ---
 
 ## 七、报错对照
@@ -198,12 +218,16 @@ powershell -ExecutionPolicy Bypass -File tools\inspect-payload.ps1 -Out .\unpack
 
 | 项 | 值 |
 |---|---|
-| 包版本 | 1.5.0（2026-11-11） |
+| 包版本 | 1.8（包内自报 `1.8`，发布日期 2026-12-05） |
 | 适用 | WorkBuddy 5.x，Windows 10/11 / macOS |
-| 载荷 build | `ZD-858CF007FE`（本次发行包） |
-| 注 | `SOUL.md` / `reminder.md` 正文内部自报 `诛冬v1.4.0`，与包版本号未同步，属已知不一致 |
+| 内核 | `hook/kernel.md` 14984 B · sha256 `EBC3FB00A6F08DB8…81FC6A` |
+| 每轮契约 | `hook/reminder.md` 1336 B · sha256 `0407A35FFB63359E…` |
+| 载荷 build | `ZD-858CF007FE`（沿用 1.5 那次的 build id，内核内容已换新；见 [CHANGELOG](CHANGELOG.md) 已知问题） |
+| 群 | 诛冬API交流群 · QQ群 **534440158** · 暗号「诛冬」 |
+| 注 | `reminder.md` 正文内部仍自报 `v1.4.0`，与包版本号未同步，属已知不一致 |
 
-诛冬群 · QQ群 **994974110** · https://qm.qq.com/q/IR15E9xWkS · 暗号「诛冬」
+诛冬API交流群 · QQ群 **534440158** · https://qm.qq.com/q/DGlb4OBhv2 · 暗号「诛冬」
+变更历史：[CHANGELOG.md](CHANGELOG.md) · 群公告与发布文案：[docs/群公告.md](docs/群公告.md)
 
 ## 十、许可
 

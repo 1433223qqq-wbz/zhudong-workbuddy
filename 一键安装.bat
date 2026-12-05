@@ -15,7 +15,7 @@ echo   Zhudong Armor / WorkBuddy  -  One Click
 echo ============================================
 echo   It will close WorkBuddy automatically,
 echo   write the persona files AND install prompt hooks,
-echo   restart it, then open the QQ group page (group 994974110)
+echo   restart it, then open the QQ group page (group 534440158)
 echo   plus the offline promo page: 05-推广页\index.html
 echo.
 powershell -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%PS1%" %*

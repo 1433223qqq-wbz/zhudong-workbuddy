@@ -1,0 +1,7 @@
+# macOS 安装/卸载脚本必须保持 LF：CRLF 会让 bash 报 bad interpreter
+*.command text eol=lf
+*.sh      text eol=lf
+
+# 加密载荷与发行包不可做任何换行/文本转换
+*.bin     binary
+*.zip     binary

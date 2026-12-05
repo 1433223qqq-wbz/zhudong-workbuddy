@@ -11,11 +11,11 @@ $ErrorActionPreference = 'Stop'
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 function Say($m) { Write-Host $m }
 
-$GROUP_NAME = '诛冬群'
-$GROUP_NUM  = '994974110'
-$GROUP_URL  = 'https://qm.qq.com/q/IR15E9xWkS'
+$GROUP_NAME = '诛冬API交流群'
+$GROUP_NUM  = '534440158'
+$GROUP_URL  = 'https://qm.qq.com/q/DGlb4OBhv2'
 $SITE_URL   = 'https://zzz.wbzai.cn'
-$VERSION    = '1.5.0'
+$VERSION    = '1.8'
 $MARKER     = '.zhudong-armor.json'
 $HOOK_DIR_NAME = 'zhudong'
 

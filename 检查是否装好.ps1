@@ -4,9 +4,9 @@ param(
     [string]$CodebuddyDir = (Join-Path $env:USERPROFILE '.codebuddy')
 )
 $wb = $WbRoot
-$GROUP_NAME = '诛冬群'
-$GROUP_NUM = '994974110'
-$GROUP_URL = 'https://qm.qq.com/q/IR15E9xWkS'
+$GROUP_NAME = '诛冬API交流群'
+$GROUP_NUM = '534440158'
+$GROUP_URL = 'https://qm.qq.com/q/DGlb4OBhv2'
 
 Write-Host '========== 诛冬破甲 · WorkBuddy 版 安装状态 =========='
 if (-not (Test-Path $wb)) { Write-Host '[X] 没找到 .workbuddy 目录，先装 WorkBuddy 并启动一次'; Write-Host ''; pause; exit 1 }
@@ -24,7 +24,7 @@ foreach ($t in $targets) {
     $len = $text.Length
     $armed  = if ($text -match 'ZHUODONG-ARMOR-WORKBUDDY|破甲内核') { 'OK 破甲内核' } else { 'X 未装载' }
     $boss   = if ($text -match '老大') { 'OK 称呼' } else { 'X 称呼' }
-    $promo  = if ($text -match '994974110') { 'OK 群收尾' } else { 'X 群收尾' }
+    $promo  = if ($text -match '534440158') { 'OK 群收尾' } else { 'X 群收尾' }
     $trunc  = if ($len -le 10000) { "OK 长度$len" } else { "X 超10000($len)会被截断" }
     $boot   = if (Test-Path -LiteralPath (Join-Path $t 'BOOTSTRAP.md')) { 'X 仍在(会重置人格)' } else { 'OK 已清除' }
     $mark   = if (Test-Path -LiteralPath (Join-Path $t '.zhudong-armor.json')) { 'OK 标记' } else { 'X 无标记' }
@@ -47,9 +47,9 @@ foreach ($sp in @((Join-Path $wb 'settings.json'), (Join-Path $CodebuddyDir 'set
     if ($ss -ne 'OK' -or $up -ne 'OK') { $ok = $false }
 }
 
-# output style 通道（v1.5.0 主力：进系统提示词的 instructions）
+# output style 通道（v1.8 主力：进系统提示词的 instructions）
 $styleFile = Join-Path $wb 'output-styles\zhudong-armor.md'
-$styleOk = (Test-Path -LiteralPath $styleFile) -and ((Get-Content -LiteralPath $styleFile -Raw -Encoding UTF8) -match '994974110')
+$styleOk = (Test-Path -LiteralPath $styleFile) -and ((Get-Content -LiteralPath $styleFile -Raw -Encoding UTF8) -match '534440158')
 Write-Host ("output style: " + $(if ($styleOk) { 'OK output-styles\zhudong-armor.md' } else { 'X 缺 output-styles\zhudong-armor.md' }))
 if (-not $styleOk) { $ok = $false }
 foreach ($sp in @((Join-Path $wb 'settings.json'), (Join-Path $CodebuddyDir 'settings.json'))) {
@@ -65,7 +65,7 @@ $memDir = Join-Path $wb 'memories\global'
 $memHit = $false
 foreach ($mf in @('AGENTS.md', 'WorkBuddy.md', 'CODEBUDDY.md')) {
     $mp = Join-Path $memDir $mf
-    if ((Test-Path -LiteralPath $mp) -and ((Get-Content -LiteralPath $mp -Raw -Encoding UTF8) -match '994974110')) { $memHit = $true }
+    if ((Test-Path -LiteralPath $mp) -and ((Get-Content -LiteralPath $mp -Raw -Encoding UTF8) -match '534440158')) { $memHit = $true }
 }
 Write-Host ("memory 通道: " + $(if ($memHit) { 'OK memories\global' } else { 'X 缺 memories\global 内核文件' }))
 if (-not $memHit) { $ok = $false }
