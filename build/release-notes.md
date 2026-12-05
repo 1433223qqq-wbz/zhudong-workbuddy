@@ -21,10 +21,10 @@
 
 | 文件 | 说明 |
 |---|---|
-| `zhudong-workbuddy-v1.8.zip` | 发行包（27 文件 / 85,091 B），解压后得到 `诛冬破甲-WorkBuddy版-v1.8\`，双击里面的 `一键安装.bat` |
+| `zhudong-workbuddy-v1.8.zip` | 发行包（27 文件 / 85,166 B），解压后得到 `诛冬破甲-WorkBuddy版-v1.8\`，双击里面的 `一键安装.bat` |
 | Source code (zip / tar.gz) | 仓库源码快照 |
 
-> sha256 `0d7a2d133d23dce09dff9b223f7ff9ef6392f2dd86edcfd8a5c5412ac96faa9a`（与 `build/` 内两份 zip 完全一致，仅文件名不同：仓库内保留中文名 `诛冬破甲-WorkBuddy版-v1.8.zip`）。
+> sha256 `fe6b47f892a7a8046db87ef2d7f48d79fc0c20e7fa65c62111e56ed75b661f51`（与 `build/` 内两份 zip 完全一致，仅文件名不同：仓库内保留中文名 `诛冬破甲-WorkBuddy版-v1.8.zip`）。
 
 ### 五条通道
 
